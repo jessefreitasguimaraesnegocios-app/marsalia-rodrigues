@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.cache/
+.vercel/
+.env*
+.DS_Store
+*.tmp
+*.log
+Prévia.html

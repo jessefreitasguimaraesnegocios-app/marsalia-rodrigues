@@ -1,0 +1,9 @@
+MARSÁLIA RODRIGUES
+
+1. Dê dois cliques em “Abrir site e editor.command”. Deixe o Terminal aberto. Use “Ver site” para abrir a vitrine. Para sair, use Control + C no Terminal. Se já estiver aberto, acesse http://127.0.0.1:5173/editor
+2. Cadastre o WhatsApp com 55, DDD e número, sem espaços. Até lá, o WhatsApp pede para escolher o contato. Preencha o e-mail e as URLs completas das redes sociais para que apareçam.
+3. Selecione um PDF autorizado. Adicione todas as páginas de uma vez, uma página ou arraste sobre o produto e adicione o recorte. O cliente pode ampliar a imagem na vitrine. Nome, preço, categoria e descrição são revisados manualmente. É possível trocar a foto e escolher entre venda própria (inclui revenda) e indicação. As importações somam itens. Remova os antigos antes de salvar. Prefira recortes para a página carregar mais rápido. Limite de 80 MB no conjunto de dados.
+4. Clique em “Salvar alterações”. Isso atualiza dados.json no Mac. Guarde cópias desse arquivo. Serviços, perguntas e depoimentos também estão nele. Substitua textos, depoimentos fictícios, imagens ilustrativas e dados de exemplo antes da divulgação. Para o retrato, substitua public/a15.jpg por uma foto quadrada autorizada.
+5. Execute “Gerar site.command” e publique somente o conteúdo de dist na hospedagem estática a cada atualização. Ajuste og:image em index.html para a URL final da foto antes de gerar. O editor é local e não vai para a hospedagem.
+
+Projeto React + Tailwind. Para reinstalar, use Node 22.14+ e npm ci. npm run dev inicia o ambiente local e npm run build gera dist. A prévia HTML avulsa é uma cópia da versão inicial.

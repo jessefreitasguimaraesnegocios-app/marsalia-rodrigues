@@ -1,0 +1,79 @@
+{
+  "whatsapp": "5535991947631",
+  "email": "",
+  "instagram": "",
+  "facebook": "",
+  "produtos": [
+    {
+      "nome": "Kit de potes pastel",
+      "categoria": "Tupperware",
+      "descricao": "Três tamanhos para guardar e servir.",
+      "foto": 0
+    },
+    {
+      "nome": "Pratos Jardim",
+      "categoria": "Cerâmicas",
+      "descricao": "Flores delicadas e bordas douradas.",
+      "foto": 1
+    },
+    {
+      "nome": "Taças Rosé",
+      "categoria": "Copos e taças",
+      "descricao": "Vidro canelado para um brinde a dois.",
+      "foto": 2
+    },
+    {
+      "nome": "Vasinho Aurora",
+      "indicado": true,
+      "categoria": "Decoração",
+      "descricao": "Um toque de cerâmica para o centro da mesa.",
+      "foto": 3
+    }
+  ],
+  "servicos": [
+    [
+      "Tupperware sob encomenda",
+      "Me conte o que costuma guardar e eu ajudo a escolher formatos e tamanhos no catálogo atual."
+    ],
+    [
+      "Aluguel de cerâmicas para mesa posta",
+      "Alugue pratos e outras peças de cerâmica para casamentos e eventos. Informe a data e o número de convidados para consultar valores e disponibilidade."
+    ],
+    [
+      "Decoração de casamento",
+      "Escolhemos vasos, enfeites e detalhes de mesa que combinam com o estilo da cerimônia."
+    ]
+  ],
+  "depoimentos": [
+    [
+      "Ana Paula",
+      "A Marsália me ajudou a combinar os pratos novos com as taças que herdei da minha avó."
+    ],
+    [
+      "Letícia e Rafael",
+      "Chegamos com mil ideias para o casamento e saímos com uma lista do que realmente precisávamos."
+    ],
+    [
+      "Beatriz",
+      "Mandei as medidas da gaveta e os potes que ela indicou couberam certinho."
+    ]
+  ],
+  "faq": [
+    [
+      "Como faço um pedido ou alugo cerâmicas?",
+      "Para comprar, toque em “Quero esse”. Para alugar cerâmicas, toque em “Quero alugar” e envie a data do evento e a quantidade de peças pelo WhatsApp."
+    ],
+    [
+      "Posso pedir outros itens da Tupperware?",
+      "Sim. Envie o nome, o código ou uma foto do produto para eu verificar a disponibilidade."
+    ],
+    [
+      "Vocês entregam na minha cidade?",
+      "Envie seu CEP pelo WhatsApp para consultar frete, prazos e opções de retirada."
+    ],
+    [
+      "Quando devo marcar a consultoria?",
+      "Podemos começar assim que vocês tiverem uma ideia da data e do número de convidados."
+    ]
+  ]
+}

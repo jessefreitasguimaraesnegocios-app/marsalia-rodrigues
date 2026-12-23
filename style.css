@@ -1,0 +1,68 @@
+@import "tailwindcss";
+:root{--sage:#52684e;--rose:#ac604b;--paper:#fcf7f1;font:16px/1.6 "DM Sans",sans-serif;color:#514c44;background:#fffdfa;scroll-padding-top:82px;scroll-behavior:smooth}
+.wrap{width:88%;max-width:1240px;margin:auto}
+header{position:fixed;inset:0 0 auto;background:#fffdfa;z-index:4;border-bottom:1px solid #eee6dd}
+header .wrap{height:72px}
+.logo,h1,h2,h3{font:600 27px/1.07 "Cormorant Garamond",serif;color:#373e32;letter-spacing:-.035em}
+.logo{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.logo svg{color:var(--sage);width:32px}
+nav,header .btn{display:none}
+nav.show{display:grid;position:absolute;top:100%;left:0;width:100%;background:white;padding:24px 6%;gap:18px}
+button,summary{cursor:pointer}
+nav a:hover,footer a:hover,nav a:first-child{color:var(--rose)}
+.btn,.pill{align-items:center;justify-content:center;border-radius:50px;padding:14px 22px;gap:9px;background:var(--sage);color:white;font-size:15px;font-weight:600;transition:.25s}
+.btn:not(header .btn){display:inline-flex}
+.btn:hover,.pill:hover{filter:brightness(.93);transform:translateY(-2px)}
+.outlineBtn,.pill{background:transparent;color:var(--sage);border:1px solid}
+.hero{margin-top:72px;background:var(--paper);position:relative}
+.copy{padding:40px 0 0;position:relative;z-index:1}
+.hero img{width:100%;mask-image:linear-gradient(transparent,black 20%);margin-top:-12px}
+small,b{display:flex;justify-content:center;align-items:center;gap:12px;color:var(--rose);font-size:11px;text-transform:uppercase;letter-spacing:.17em;font-weight:600}
+small:before,small:after{content:"";width:32px;height:1px;background:#cf9279}
+.copy small,.split small,b{justify-content:start}
+.copy small:after,.split small:after{display:none}
+h1{font-size:clamp(46px,12vw,68px);line-height:.98;margin:22px 0}
+em{color:var(--rose)}
+p{margin:12px 0 22px}
+.copy p{max-width:455px}
+@media(max-width:540px){.copy .btn{font-size:13px;padding:13px 12px;gap:5px}.copy small{font-size:9px}}
+section{padding:58px 0;text-align:center}
+h2{font-size:clamp(40px,4vw,60px);margin:9px 0 24px}
+h3{margin:10px 0;font-size:clamp(23px,2vw,31px)}
+.pill{padding:8px 18px;border-color:#ddd7cc;font-size:14px;font-weight:400}
+.pill[aria-pressed=true]{background:var(--sage);color:white;border-color:transparent}
+.photo{border-radius:18px;width:100%;aspect-ratio:1;transition:.3s}
+button:hover .photo{transform:translateY(-4px)}
+b{margin-top:12px;font-size:10px}
+article p{font-size:15px;margin:8px 0}
+.buy{display:flex!important;width:fit-content;background:none;color:var(--sage);padding:8px 0}
+.tint{background:var(--paper)}
+.cards,.split{display:grid;gap:22px;text-align:left}
+.cards article{background:white;border:1px solid #efe4da;border-radius:20px;padding:28px}
+article>svg{color:var(--rose);margin-bottom:20px}
+details{text-align:left;border-bottom:1px solid #ddd6ce}
+summary{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+details[open] svg{transform:rotate(45deg)}
+input,textarea,select{background:white;border:1px solid #d9cfc7;padding:12px;border-radius:10px;width:100%;margin:4px 0 12px}
+.float{position:fixed;bottom:23px;right:24px;background:#208753;padding:14px;font-size:23px;box-shadow:0 5px 16px #24382230;z-index:3}
+dialog{margin:auto;max-width:min(94%,650px);width:100%;padding:22px;border-radius:20px}
+dialog::backdrop{background:#252114aa}
+footer,nav{font-size:14px}
+@media(min-width:768px){
+.cards{grid-template-columns:repeat(3,1fr)}
+.split{grid-template-columns:1fr 1fr;align-items:center;gap:8%;max-width:1080px}
+.hero img{position:absolute;right:0;inset-block:0;height:100%;width:55%;object-fit:cover;object-position:center 44%;mask-image:linear-gradient(90deg,transparent,black 24%);margin:0}
+.copy{width:49%;padding:clamp(60px,5vw,88px) 0}
+h1{font-size:clamp(55px,6.05vw,95px)}
+.copy p{font-size:18px;margin-bottom:30px}
+}
+@media(min-width:1024px){
+header .wrap{height:84px;width:92%}
+.hero{margin-top:84px}
+nav,nav.show{display:flex;position:static;width:auto;gap:clamp(14px,2vw,34px);padding:0}
+header .btn{display:flex;padding:12px 18px;font-size:14px}
+.logo{font-size:clamp(26px,2.3vw,36px)}
+.logo svg{width:39px}
+}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){section article,.split{animation:appear linear both;animation-timeline:view();animation-range:entry 0% entry 24%}@keyframes appear{from{opacity:.2;transform:translateY(16px)}}}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
