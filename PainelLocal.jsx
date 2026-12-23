@@ -14,8 +14,8 @@ async function render(pdf,num){
  page.cleanup()
  return canvas
 }
-export default function Editor(){
- const [data,set]=useState(dados),[pdf,load]=useState(),[num,page]=useState(1),[busy,wait]=useState(''),[box,mark]=useState(null),[title,name]=useState('')
+export default function Editor({initial=dados,save,exit}){
+ const [data,set]=useState(initial),[pdf,load]=useState(),[num,page]=useState(1),[busy,wait]=useState(''),[box,mark]=useState(null),[title,name]=useState('')
  const img=useRef(),start=useRef(),products=data.produtos
  const change=produtos=>set({...data,produtos})
  const add=(foto,nome)=>({foto,nome,categoria:'Tupperware',descricao:'Consulte valores e disponibilidade.'})
@@ -32,15 +32,27 @@ export default function Editor(){
  c.getContext('2d').drawImage(im,-x*im.naturalWidth,-y*im.naturalHeight)
  change([add(c.toDataURL('image/jpeg',.9),title+' • pág. '+num),...products]);mark(null)
  }
- return <main className="wrap pb-20"><div className="sticky top-0 bg-white z-10 py-4 flex flex-wrap items-center justify-between"><h3>Editor de Marsália</h3><a href="/" target="_blank">Ver site ↗</a><button disabled={!!busy} className="btn" onClick={()=>run(async()=>{
+ return <main className="wrap pb-20"><div className="sticky top-0 bg-white z-10 py-4 flex flex-wrap items-center justify-between"><h3>Editor de Marsália</h3>{exit&&<button disabled={!!busy} onClick={exit}>Sair</button>}<a href="/" target="_blank">Ver site ↗</a><button disabled={!!busy} className="btn" onClick={()=>run(async()=>{
  if(products.some(p=>!p.nome.trim()||!p.categoria.trim()))throw Error('Preencha nome e categoria.')
  if(data.whatsapp&&!/^55\d{10,11}$/.test(data.whatsapp))throw Error('Use 55, DDD e número, somente dígitos.')
+ if(save){
+  const updated=await save(data,wait)
+  set(updated)
+  alert(data.localOnly?'Rascunho salvo somente neste navegador. A loja pública continua igual.':'Catálogo publicado! Abra a loja para conferir.')
+  return
+ }
  const res=await fetch('/salvar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
  if(!res.ok)throw Error('Confira o tamanho do catálogo (máximo de 80 MB).')
  alert('Alterações salvas no Mac. Gere a versão de publicação para atualizar a hospedagem.')
- })}>{busy||'Salvar alterações'}</button></div>
- <fieldset disabled={!!busy}><div className="grid md:grid-cols-2 gap-4">{['whatsapp','email','instagram','facebook'].map(k=><label key={k} className="capitalize">{k}<input value={data[k]} placeholder={k==='whatsapp'?'55 + DDD + número':k==='email'?'Seu e-mail':'https://…'} onChange={e=>set({...data,[k]:e.target.value})}/></label>)}</div>
- <h3>Importar catálogo em PDF</h3><p>Arraste sobre a página para recortar um produto ou adicione páginas completas. Depois edite os nomes e preços abaixo. Salve antes de sair.</p>
+ })}>{busy||(data.localOnly?'Salvar rascunho':'Salvar alterações')}</button></div>
+ <fieldset disabled={!!busy}>
+ {data.localOnly&&<div className="rounded-xl bg-amber-50 p-5 my-4"><strong>Modo rascunho</strong><p>O armazenamento online ainda não está conectado. Os rascunhos ficam neste navegador e não alteram a vitrine pública. Baixe uma cópia antes de limpar seus dados.</p><button className="pill" onClick={()=>{
+ const {localOnly,...catalogo}=data
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(catalogo,null,2)],{type:'application/json'}))
+ a.download='dados.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ }}>Baixar catálogo</button></div>}<div className="grid md:grid-cols-2 gap-4">{['whatsapp','email','instagram','facebook'].map(k=><label key={k} className="capitalize">{k}<input value={data[k]} placeholder={k==='whatsapp'?'55 + DDD + número':k==='email'?'Seu e-mail':'https://…'} onChange={e=>set({...data,[k]:e.target.value})}/></label>)}</div>
+ <h3>Importar catálogo em PDF</h3><p>Arraste sobre a página para recortar um produto ou adicione páginas completas. Depois edite os nomes e preços abaixo. Salve antes de sair. {save&&!data.localOnly&&'Ao salvar, os produtos e contatos ficam públicos na loja.'}</p>
  <input type="file" accept="application/pdf" onChange={e=>{const f=e.target.files[0];if(f)run(async()=>{const doc=await getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;await show(doc,1);name(f.name.replace(/\.pdf$/i,''))})}}/>
  <div hidden={!pdf}><div className="flex gap-3 flex-wrap items-center my-4"><button disabled={num===1} onClick={()=>run(()=>show(pdf,num-1))}>← Anterior</button>{num} / {pdf?.numPages}<button disabled={num===pdf?.numPages} onClick={()=>run(()=>show(pdf,num+1))}>Próxima →</button><button className="btn" onClick={crop}>{box?'Adicionar recorte':'Adicionar página'}</button><button className="pill" onClick={()=>run(async()=>{
  let list=[]
